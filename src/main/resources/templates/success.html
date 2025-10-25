@@ -1,88 +1,186 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-	xmlns:th="http://www.thymeleaf.org"
-	xmlns:sec="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org">
 
-<head th:replace="~{base::head}"></head>
+<head th:replace="~{base::head}">
+    <style>
+        /* General Page Styling */
+        body {
+            background-color: #f7f8fa;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .invoice-card {
+            border-radius: 16px;
+            border: none;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        /* Header Styling */
+        .invoice-header {
+            background: linear-gradient(135deg, #a78928, #c4ad4b);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 1rem;
+        }
+
+        .invoice-header h4 {
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+        /* Body Styling */
+        .invoice-body {
+            padding: 2.5rem;
+        }
+
+        .invoice-title {
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: #a78928;
+        }
+
+        .lead {
+            color: #666;
+        }
+
+        /* Invoice Details Table */
+        table.invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        table.invoice-table th {
+            text-align: left;
+            color: #555;
+            width: 35%;
+            padding: 0.75rem 0.5rem;
+        }
+
+        table.invoice-table td {
+            color: #333;
+            padding: 0.75rem 0.5rem;
+        }
+
+        table.invoice-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        hr {
+            border-top: 1px solid #eee;
+            margin: 2rem 0 1.5rem 0;
+        }
+
+        /* Print Button */
+        .print-btn {
+            border-radius: 50px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 500;
+            border: 2px solid #a78928;
+            color: #a78928;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            background-color: #a78928;
+            color: #fff;
+        }
+
+        /* Footer */
+        .invoice-footer {
+            font-size: 0.9rem;
+            color: #555;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .invoice-body {
+                padding: 1.5rem;
+            }
+
+            .invoice-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
 
 <body>
-	<!-- Navbar Start -->
-	<div th:replace="~{base::navbar}"></div>
-	<!-- Navbar End -->
+<div th:replace="~{base::navbar}"></div>
 
+<!-- Page Header -->
+<div th:replace="~{base::header(text='Booking Successful')}"></div>
 
-	<!-- Page Header Start -->
-	<div th:replace="~{base::header(text='Success')}"></div>
-	<!-- Page Header End -->
+<!-- Success / Invoice Section -->
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
 
+            <div class="text-center mb-4">
+                <h2 class="invoice-title">Booking Confirmed!</h2>
+                <p class="lead">Thank you for your booking. Below are your invoice details.</p>
+            </div>
 
-
-<!-- Success Start -->
-<div class="container-fluid py-5 bg-light">
-    <div class="container">
-        <!-- Title -->
-        <div class="section-title text-center mb-5">
-            <h2 class="text-success">Booking Successful</h2>
-            <p class="lead">Thank you for your booking! Please find your invoice details below.</p>
-        </div>
-
-        <!-- Invoice Section -->
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <div class="card shadow border-0">
-                    <div class="card-header bg-success text-white">
-                        <h5 class="mb-0">Invoice</h5>
-                    </div>
-                    <div class="card-body">
-                        <!-- Booking Info -->
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <p class="mb-1"><strong>Booking ID:</strong> <span th:text="${booked.id}">BK123456</span></p>
-                                <p class="mb-1"><strong>Name:</strong> <span th:text="${booked.name}">John Doe</span></p>
-                                <p class="mb-1"><strong>Email:</strong> <span th:text="${booked.email}">john@example.com</span></p>
-                            </div>
-                            <div class="col-md-6">
-                                <p class="mb-1"><strong>Phone:</strong> <span th:text="${booked.phoneNumber}">+1 234 567 890</span></p>
-                                <p class="mb-1"><strong>Booking Date:</strong> <span th:text="${booked.date}">2025-09-11</span></p>
-                                <p class="mb-1"><strong>Booking Time:</strong> <span th:text="${booked.time}">10:00 AM</span></p>
-                            </div>
-                        </div>
-
-                        <!-- Optional: Payment or Service Info -->
-                        <!--
-                        <hr>
-                        <p><strong>Service:</strong> <span th:text="${booked.service}">Premium Cleaning</span></p>
-                        <p><strong>Amount Paid:</strong> <span th:text="${booked.amount}">$150.00</span></p>
-                        -->
-
-                        <!-- Print Button -->
-                        <div class="text-center mt-4">
-                            <button class="btn btn-outline-success" onclick="window.print()">
-                                <i class="bi bi-printer"></i> Print Invoice
-                            </button>
-                        </div>
-                    </div>
+            <div class="card invoice-card shadow-sm">
+                <div class="invoice-header">
+                    <h4 class="mb-0">Invoice Summary</h4>
                 </div>
 
-                <!-- Optional Footer -->
-                <div class="text-center text-muted small mt-4">
-                    <p>If you have any questions about your booking, please contact our support team.</p>
+                <div class="card-body invoice-body">
+                    <table class="invoice-table">
+                        <tr>
+                            <th>Booking ID:</th>
+                            <td th:text="${booked.id}">BK123456</td>
+                        </tr>
+                        <tr>
+                            <th>Name:</th>
+                            <td th:text="${booked.name}">John Doe</td>
+                        </tr>
+                        <tr>
+                            <th>Email:</th>
+                            <td th:text="${booked.email}">john@example.com</td>
+                        </tr>
+                        <tr>
+                            <th>Phone:</th>
+                            <td th:text="${booked.phoneNumber}">+1 234 567 890</td>
+                        </tr>
+                        <tr>
+                            <th>Booking Date:</th>
+                            <td th:text="${booked.date}">2025-09-11</td>
+                        </tr>
+                        <tr>
+                            <th>Booking Time:</th>
+                            <td th:text="${booked.time}">10:00 AM</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <div class="text-center mt-4">
+                        <button class="btn print-btn" onclick="window.print()">
+                            <i class="bi bi-printer"></i> Print Invoice
+                        </button>
+                    </div>
                 </div>
             </div>
+
+            <div class="text-center invoice-footer">
+                <p>If you have any questions, please contact our
+                    <a href="#" class="text-decoration-none" style="color: #a78928;">support team</a>.
+                </p>
+            </div>
+
         </div>
     </div>
 </div>
-<!-- Success End -->
 
-	
-
-
-
-	<!-- Footer Start -->
-	<div th:replace="~{base::footer}"></div>
-	<!-- Footer End -->
-
-	<div th:replace="~{base::script}"></div>
+<div th:replace="~{base::footer}"></div>
+<div th:replace="~{base::script}"></div>
 </body>
-
 </html>
